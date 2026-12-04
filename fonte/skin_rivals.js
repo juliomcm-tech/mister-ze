@@ -160,6 +160,10 @@ body.rv .vc-card{position:relative;background:linear-gradient(180deg,rgba(34,26,
 body.rv .vc-top{position:absolute;top:0;left:50%;transform:translateX(-50%);background:linear-gradient(180deg,#2a1c4a,#120a24);border:1px solid #4b3a74;border-top:0;border-radius:0 0 12px 12px;padding:5px 14px;font:800 .78rem/1 var(--cond);text-transform:uppercase;letter-spacing:.04em;color:#fff;white-space:nowrap;max-width:92%;overflow:hidden;text-overflow:ellipsis;}
 .vc-row{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:6px;margin:4px 0 10px;cursor:pointer;}
 .vc-row .rv-team svg{width:40px;height:45px;}
+.rv-logo{display:block;flex:0 0 auto;object-fit:contain;background:#fff;border-radius:50%;padding:3px;box-sizing:border-box;box-shadow:0 2px 6px rgba(0,0,0,.45);}
+.rv-team .rv-logo{width:48px;height:48px;}
+.rv-tl .rv-logo{width:20px;height:20px;padding:1.5px;}
+.vc-row .rv-team .rv-logo{width:42px;height:42px;}
 .vc-row .vs{font:800 .9rem var(--cond);color:var(--muted);}
 body.rv .vc-bet{background:linear-gradient(180deg,#5aa9ff,#2463d6);border:1px solid #173f8c;color:#fff;border-radius:9px;padding:7px 10px;text-align:center;font:700 .9rem/1.25 var(--cond);letter-spacing:.02em;box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 3px 6px rgba(0,0,0,.4);margin-bottom:10px;}
 body.rv .vc-bet b{color:#fff;}
@@ -524,4 +528,11 @@ renderConfig = (function (prev) {
     return r;
   };
 })(renderConfig);
+/* v77 · símbolo verdadeiro da equipa (ESPN) no lugar do escudo desenhado; se a imagem falhar, volta o desenho */
+rvCrest = (function (prev) {
+  return function (name) {
+    const f = prev.apply(this, arguments), u = (typeof simLogo === 'function') ? simLogo(name, 'football') : null;
+    return u ? `<img class="rv-logo" src="${esc(u)}" alt="" loading="lazy" data-f="${esc(f)}" onerror="this.outerHTML=this.getAttribute('data-f')">` : f;
+  };
+})(rvCrest);
 try { rvRender(); } catch (e) {}

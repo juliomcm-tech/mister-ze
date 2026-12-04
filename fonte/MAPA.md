@@ -6,7 +6,7 @@ Esta pasta é a **fonte** da aplicação. O que está na raiz do repositório (`
 
 - `orig.html` — o dossiê original (scouting e calendário); o construtor aproveita partes dele.
 - `shell.html` — a estrutura da página e todo o CSS.
-- `newjs.js` … `newjs63.js` — o JavaScript, por ordem de carregamento. Cada ficheiro **acrescenta** ao anterior; quando muda um comportamento antigo fá-lo embrulhando a função (`f = (function (prev) { … })(f)`), nunca apagando. É por isso que a ordem importa e que não se devem fundir ficheiros.
+- `newjs.js` … `newjs64.js` — o JavaScript, por ordem de carregamento. Cada ficheiro **acrescenta** ao anterior; quando muda um comportamento antigo fá-lo embrulhando a função (`f = (function (prev) { … })(f)`), nunca apagando. É por isso que a ordem importa e que não se devem fundir ficheiros.
 - `skin_rivals.js` — a pele «Estádio» (fundo, mosaicos, barra de baixo), aplicada por cima do clássico.
 - `pwa/` — `sw.js` (cache offline; a versão tem de acompanhar `APP_VER`).
 - `tools/` — construtores e testes.
@@ -95,3 +95,4 @@ Só publicar se acabar em `TUDO OK`. Depois: copiar `estadio.html` → `index.ht
 | `newjs61.js` | 22 KB | v64 · ⏱️ só os 90 minutos · ☁️ robô na nuvem · ⏱️ jogos com prolongamento / penáltis: as casas pagam pelo resultado aos 90 minu · ☁️ Robô na nuvem · 1) «Atualizar» a partir do robô · 2) piloto na nuvem · … (+1) |
 | `newjs62.js` | 26 KB | v65 · 🧾 extrato do piloto (ver, exportar, imprimir) · 🎲 sorte e azar · 📰 relatór · 🧾 extrato de uma carteira do piloto (movimentos com saldo corrente) · exportar: uma linha por aposta, com tudo o que serve para estudar · imprimir / PDF: uma folha limpa, à parte do resto da app · 🎲 sorte e azar: o que é normal acontecer, mesmo a jogar bem · … (+1) |
 | `newjs63.js` | 105 KB | v66 · 💰 Finanças em três contas: Tu · Mister Zé · Piloto automático · contas: números de cada uma · apostas de qualquer conta, no mesmo formato · mosaicos das três contas · barra de ferramentas: carteiras do piloto, filtros, exportar, imprimir · … (+22) |
+| `newjs64.js` | 4 KB | v77 · Símbolos verdadeiros das equipas (lista semanal da ESPN gravada pelo robô do Mister Pro, partilhada por todos os Misters) · `vsHTML` e `rvCrest` (Estádio) embrulhados: o desenho antigo fica por baixo e volta se a imagem falhar · o escudo das imagens partilhadas (canvas) não muda |
