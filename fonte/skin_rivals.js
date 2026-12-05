@@ -535,4 +535,36 @@ rvCrest = (function (prev) {
     return u ? `<img class="rv-logo" src="${esc(u)}" alt="" loading="lazy" data-f="${esc(f)}" onerror="this.outerHTML=this.getAttribute('data-f')">` : f;
   };
 })(rvCrest);
+/* v79 · a cara do Mister Zé nas caixas do início (como no herói dos outros Misters):
+   retrato redondo à direita, botão por baixo, relógio ao lado da etiqueta. Só aspeto. */
+(function () {
+  try {
+    if (document.getElementById('rvFaceCss')) return;
+    const st = document.createElement('style'); st.id = 'rvFaceCss';
+    st.textContent = '.rv-slide{min-height:170px !important;}'
+      + '.rv-slide .rv-timer{position:static !important;display:inline-block;margin-left:8px;vertical-align:middle;}'
+      + '.rv-slide .rv-big,.rv-slide .rv-sub{max-width:calc(100% - 132px) !important;}'
+      + '.rv-side{position:absolute;right:10px;top:10px;bottom:10px;width:118px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:6px;}'
+      + '.rv-face{width:100px;height:100px;border-radius:50%;filter:drop-shadow(0 6px 10px rgba(0,0,0,.55));flex:0 0 auto;}'
+      + '.rv-face svg{display:block;width:100%;height:100%;}'
+      + '.rv-side .rv-cta{position:static !important;width:100%;padding:9px 6px !important;white-space:nowrap;}'
+      + '.rv-slide .rv-big{font-size:clamp(1.08rem,5.2vw,1.32rem) !important;overflow-wrap:break-word !important;}'
+      + '.rv-slide .rv-timer{font-size:.95rem !important;margin-left:6px;}'
+      + '@media (max-width:380px){.rv-side{width:106px;}.rv-side .rv-cta{font-size:.8rem !important;}.rv-face{width:90px;height:90px;}.rv-slide .rv-big,.rv-slide .rv-sub{max-width:calc(100% - 118px) !important;}}';
+    document.head.appendChild(st);
+  } catch (e) {}
+})();
+rvHomeHTML = (function (prev) {
+  return function () {
+    const h = prev.apply(this, arguments);
+    try {
+      let humorDuelo = 'neutro';
+      try { const b = loadBank(); humorDuelo = b.ze > b.you ? 'feliz' : b.ze < b.you ? 'chateado' : 'neutro'; } catch (e) {}
+      const humor = { '⚽': 'neutro', '⚔️': humorDuelo, '📸': 'neutro' };
+      return h.replace(/<div class="rv-art">([^<]*)<\/div>(<button class="rv-cta"[^>]*>[^<]*<\/button>)/g, function (_, art, btn) {
+        return `<div class="rv-side"><div class="rv-face">${zeFace(humor[art.trim()] || 'neutro', 100, 'rv-ze')}</div>${btn}</div>`;
+      });
+    } catch (e) { return h; }
+  };
+})(rvHomeHTML);
 try { rvRender(); } catch (e) {}
