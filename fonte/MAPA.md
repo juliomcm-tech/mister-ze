@@ -6,7 +6,7 @@ Esta pasta é a **fonte** da aplicação. O que está na raiz do repositório (`
 
 - `orig.html` — o dossiê original (scouting e calendário); o construtor aproveita partes dele.
 - `shell.html` — a estrutura da página e todo o CSS.
-- `newjs.js` … `newjs65.js` — o JavaScript, por ordem de carregamento. Cada ficheiro **acrescenta** ao anterior; quando muda um comportamento antigo fá-lo embrulhando a função (`f = (function (prev) { … })(f)`), nunca apagando. É por isso que a ordem importa e que não se devem fundir ficheiros.
+- `newjs.js` … `newjs66.js` — o JavaScript, por ordem de carregamento. Cada ficheiro **acrescenta** ao anterior; quando muda um comportamento antigo fá-lo embrulhando a função (`f = (function (prev) { … })(f)`), nunca apagando. É por isso que a ordem importa e que não se devem fundir ficheiros.
 - `skin_rivals.js` — a pele «Estádio» (fundo, mosaicos, barra de baixo), aplicada por cima do clássico. v79: no fim, `rvHomeHTML` embrulhado põe a cara do Mister Zé à direita das caixas do início (Jogo do dia, Duelo, Boletim), com o botão por baixo — como o herói dos outros Misters.
 - `pwa/` — `sw.js` (cache offline; a versão tem de acompanhar `APP_VER`).
 - `tools/` — construtores e testes.
@@ -97,3 +97,4 @@ Só publicar se acabar em `TUDO OK`. Depois: copiar `estadio.html` → `index.ht
 | `newjs63.js` | 105 KB | v66 · 💰 Finanças em três contas: Tu · Mister Zé · Piloto automático · contas: números de cada uma · apostas de qualquer conta, no mesmo formato · mosaicos das três contas · barra de ferramentas: carteiras do piloto, filtros, exportar, imprimir · … (+22) |
 | `newjs64.js` | 4 KB | v77 · Símbolos verdadeiros das equipas (lista semanal da ESPN gravada pelo robô do Mister Pro, partilhada por todos os Misters) · `vsHTML` e `rvCrest` (Estádio) embrulhados: o desenho antigo fica por baixo e volta se a imagem falhar · o escudo das imagens partilhadas (canvas) não muda |
 | `newjs65.js` | 31 KB | v78 · Cara nova do Mister Zé (retrato escolhido pelo Júlio, embutido em data:) · `zeFace` embrulhado com os mesmos argumentos; humor num selo (feliz ✓ verde, chateado ✗ vermelho) |
+| `newjs66.js` | 8 KB | v80 · 🎟️ Betano ↗ em cada seleção do boletim seguro (abre a Betano e copia o nome do jogo; nunca aposta sozinho) · `zeSafeSlip` embrulhado · código igual em todos os Misters |
