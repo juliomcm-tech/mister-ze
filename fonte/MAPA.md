@@ -6,7 +6,7 @@ Esta pasta é a **fonte** da aplicação. O que está na raiz do repositório (`
 
 - `orig.html` — o dossiê original (scouting e calendário); o construtor aproveita partes dele.
 - `shell.html` — a estrutura da página e todo o CSS.
-- `newjs.js` … `newjs68.js` — o JavaScript, por ordem de carregamento. Cada ficheiro **acrescenta** ao anterior; quando muda um comportamento antigo fá-lo embrulhando a função (`f = (function (prev) { … })(f)`), nunca apagando. É por isso que a ordem importa e que não se devem fundir ficheiros.
+- `newjs.js` … `newjs69.js` — o JavaScript, por ordem de carregamento. Cada ficheiro **acrescenta** ao anterior; quando muda um comportamento antigo fá-lo embrulhando a função (`f = (function (prev) { … })(f)`), nunca apagando. É por isso que a ordem importa e que não se devem fundir ficheiros.
 - `skin_rivals.js` — a pele «Estádio» (fundo, mosaicos, barra de baixo), aplicada por cima do clássico. v79: no fim, `rvHomeHTML` embrulhado põe a cara do Mister Zé à direita das caixas do início (Jogo do dia, Duelo, Boletim), com o botão por baixo — como o herói dos outros Misters.
 - `pwa/` — `sw.js` (cache offline; a versão tem de acompanhar `APP_VER`).
 - `tools/` — construtores e testes.
@@ -100,3 +100,4 @@ Só publicar se acabar em `TUDO OK`. Depois: copiar `estadio.html` → `index.ht
 | `newjs66.js` | 8 KB | v80 · 🎟️ Betano ↗ em cada seleção do boletim seguro (abre a Betano e copia o nome do jogo; nunca aposta sozinho) · `zeSafeSlip` embrulhado · código igual em todos os Misters |
 | `newjs67.js` | 8 KB | v81 · 🗜️ memória comprimida · **vai no `<head>`** (o build.py põe-no logo a seguir ao bloco das contas, antes de qualquer leitura) · as chaves grandes do Zé ficam ~10x mais pequenas; o texto lido é igual · diário e boletim seguro só comprimidos quando o Boss já sabe ler · mesmo código em todos os Misters |
 | `newjs68.js` | 1 KB | v81 · 🩺 saúde dos dados mede a memória como está guardada (limite real ~10 MB) · `zeHealth` e `zeHealthHTML` embrulhados |
+| `newjs69.js` | 5 KB | v82 · 🔋 Europa (estudo de 13/12, 42 mil jogos) · fase 1, só notas: «risco de poupanças» deixa de baixar a confiança; nota «vem de jogo europeu» (≤3 dias, liga UEFA no calendário ESPN da equipa); o diário guarda `it.eu` para confirmar até maio · `zeStudy`, `modelo` e `diarySnap` embrulhados |
